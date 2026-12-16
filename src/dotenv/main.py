@@ -248,7 +248,7 @@ def set_key(
 
     quote = quote_mode == "always" or (
         quote_mode == "auto" and not value_to_set.isalnum()
-    )
+    ) or "\n" in value_to_set or "\r" in value_to_set
 
     if quote:
         # The single-quoted-value parser decodes `\\` and `\'`, so both have to
